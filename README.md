@@ -2,6 +2,8 @@
 
 Take a program that keeps a secret and replace it, while it runs, with a new version that also keeps the secret. The secret can still leak.
 
+![The old version prints 1 for both secrets, and so does the new one. After a switch that keeps the state, the new version prints 1 for secret 0 and 0 for secret 1.](leak.gif)
+
 `43710` is a two-state program written as a 16-bit table, and `17930` is its update. With public input 0:
 
 ```
