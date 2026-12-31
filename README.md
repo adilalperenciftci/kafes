@@ -2,7 +2,9 @@
 
 Take a program that keeps a secret and replace it, while it runs, with a new version that also keeps the secret. The secret can still leak.
 
-![The old version prints 1 for both secrets, and so does the new one. After a switch that keeps the state, the new version prints 1 for secret 0 and 0 for secret 1.](leak.gif)
+![A wall of 1s. As the update moves across it, 0s appear and form a picture of a cat.](leak.gif)
+
+That's 32,400 copies of one small program, each holding one pixel of a picture as its secret. The old version prints 1 everywhere, and so does the new one when it starts fresh. Update the running copies and the picture is in the output. (The cat is Chelsea, photographed by Stefan van der Walt, CC0.)
 
 `43710` is a two-state program written as a 16-bit table, and `17930` is its update. With public input 0:
 
