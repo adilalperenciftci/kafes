@@ -17,7 +17,7 @@ secret  old output  state kept  new output, fresh  new output, state kept
 
 The old version stores something about the secret and never shows it. The new version leaks in state 1, and started fresh it never reaches state 1. If the running program switches from one to the other without a reset, the last column gives the secret away.
 
-Lean 4 checks all three claims: `table_old_verified`, `table_new_verified` and `migrated_tables_leak` in `lean/Cekirdek/Sonlu.lean`. None of them needs an axiom.
+Lean 4 checks both halves in `lean/Cekirdek/Sonlu.lean`: `both_tables_semantically_safe` says that each version is safe from its start, and `migrated_tables_leak` says that the switch leaks. The leak is proved without any axiom. Everything else uses at most the three standard ones, `propext`, `Classical.choice` and `Quot.sound`.
 
 The rest of the repo is a gate for such updates. It compares every pair of states the old version could be in under two different secrets, and lets the update through only if the new version treats them alike from then on. `infinite_updates_safe` in `lean/Cekirdek/Kapi.lean` proves that this is enough. An attacker who sees the outputs and writes every update still can't make the output depend on the secret, however many updates there are. That file has 151 lines and contains the whole model, so it's the place to start reading.
 
