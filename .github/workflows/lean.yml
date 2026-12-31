@@ -1,0 +1,42 @@
+name: lean
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: lean
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - run: lake build Cekirdek Sinir kapi
+      - run: |
+          lake env lean Aksiyomlar.lean > axioms.txt
+          lake env lean Sinir/Aksiyomlar.lean >> axioms.txt
+          python3 ../test/axioms.py axioms.txt
+      - run: lake env leanchecker Cekirdek
+      - run: python3 ../test/leak.py
+      - run: python3 ../test/compare.py
+
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - run: lake --log-level=error build AritmetikLob
+      - run: |
+          lake env lean AritmetikLob/Aksiyomlar.lean > axioms.txt
+          python3 ../test/axioms.py axioms.txt
